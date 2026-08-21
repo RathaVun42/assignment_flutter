@@ -39,7 +39,7 @@ class CartItemWidget extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  "\$$price",
+                  "KHR $price",
                   style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 16,

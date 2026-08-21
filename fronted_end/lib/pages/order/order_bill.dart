@@ -145,7 +145,7 @@ class OrderBill extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '\$${order.total.toStringAsFixed(2)}',
+                  'KHR ${order.total.toStringAsFixed(2)}',
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,

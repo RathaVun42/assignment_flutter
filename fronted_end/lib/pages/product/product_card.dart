@@ -108,7 +108,7 @@ class ProductCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          "\$${price.toStringAsFixed(2)}",
+                          "KHR ${price.toStringAsFixed(2)}",
                           style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
