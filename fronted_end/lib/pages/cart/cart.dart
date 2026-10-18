@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:fronted_end/pages/cart/cart_item.dart';
+import 'package:fronted_end/pages/payment/paymentScreen.dart';
 import 'package:fronted_end/providers/cart_provider.dart';
 import 'package:fronted_end/route/app_url.dart';
 import 'package:fronted_end/services/cart_services.dart';
+import 'package:fronted_end/services/payment_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -25,19 +29,39 @@ class _CartState extends State<Cart> {
           .toList()
     };
 
-    final response = await CartServices.createOrder(data);
+    try {
+      final response = await CartServices.createOrder(data);
+      if (response.statusCode == 200) {
+        // Order created successfully
+        final id = jsonDecode(response.body)['orderId'];
+        // print('Order id  $id');
+        final paymentService = PaymentService();
 
-    if (response.statusCode == 200) {
-      // Order created successfully
-      carts.clear();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Order created successfully!')),
-      );
-    } else {
-      // Handle error
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to create order.')),
-      );
+        final payment = await paymentService.createPayment(id);
+        if (!mounted) {
+          return;
+        }
+        await Navigator.push( //"Put a new screen on top of the current screen."
+          context,
+          MaterialPageRoute(
+            builder: (context) => PaymentScreen(
+              payment: payment,
+              paymentService: paymentService,
+            ),
+          ),
+        );
+        carts.clear();
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Order created successfully!')),
+        );
+      } else {
+        // Handle error
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Failed to create order.')),
+        );
+      }
+    } catch (e) {
+      print(e.toString());
     }
   }
 

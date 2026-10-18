@@ -72,7 +72,10 @@ class OrderController extends Controller
     );
 
 
-    return response()->json($order);
+    return response()->json([
+        'orderId' => $order->id,
+        'order' => $order,
+    ]);
     }
     public function index(Request $request)
     {
